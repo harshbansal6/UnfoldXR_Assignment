@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f7f5f1;
+  color: #1a1a1a;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.header {
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid #d9d3c8;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.sub {
+  margin: 0.25rem 0 0;
+  color: #5c564c;
+  font-size: 0.9rem;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bubble {
+  max-width: 90%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d9d3c8;
+  background: #fff;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: #e8efe4;
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+}
+
+.role {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5c564c;
+  margin-bottom: 0.25rem;
+}
+
+.text {
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.muted {
+  color: #7a7468;
+}
+
+.error {
+  color: #8b1e1e;
+  background: #f8e8e8;
+  border: 1px solid #e0b4b4;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d9d3c8;
+}
+
+.composer input {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #bdb6a9;
+  background: #fff;
+  font-size: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.composer button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #2f4a28;
+  background: #2f4a28;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

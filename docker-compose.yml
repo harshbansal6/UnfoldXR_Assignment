@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      KNOWLEDGE_PATH: /app/backend/data/knowledge.md
+      WORK_ORDERS_PATH: /app/backend/data/work_orders.json
+    volumes:
+      - ./backend/data:/app/backend/data:ro
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_PROXY: http://backend:8000
+    depends_on:
+      - backend
